@@ -1,0 +1,9 @@
+{
+  "name": "APSC 2030 AI Command Centre",
+  "short_name": "APSC 2030",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#10243a",
+  "icons": []
+}
