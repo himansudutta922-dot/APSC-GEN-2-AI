@@ -1,0 +1,33 @@
+
+name: Daily APSC services
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Update current affairs
+        run: python scripts/update_news.py
+
+      - name: Commit refreshed headlines
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add news.json
+          git diff --cached --quiet || (git commit -m "Refresh current affairs feed" && git push)
