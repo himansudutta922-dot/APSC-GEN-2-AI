@@ -1,84 +1,212 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10243a"><title>APSC 2030 | AI Command Centre</title>
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>APSC 2030 AI Command Centre</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-<header><div><small>MISSION TOP 10 · 2030</small><h1>APSC AI Command Centre</h1><p>Your preparation. Measured every day.</p></div><button id="installBtn" hidden>Install app</button></header>
-<nav><button data-tab="dashboard" class="active">Dashboard</button><button data-tab="study">Study log</button><button data-tab="syllabus">Syllabus</button><button data-tab="exams">Exams</button><button data-tab="mentor">AI mentor</button><button data-tab="news">Current affairs</button><button data-tab="settings">Settings</button></nav>
+
+<header>
+  <h1>APSC 2030 AI Command Centre</h1>
+  <p>Your preparation. Your discipline. Your mission.</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="dashboard">Dashboard</button>
+  <button data-tab="study">Study Log</button>
+  <button data-tab="syllabus">Syllabus</button>
+  <button data-tab="exams">Exams</button>
+  <button data-tab="mentor">AI Mentor</button>
+  <button data-tab="current">Current Affairs</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
 <main>
+
 <section id="dashboard" class="tab show">
-<h2>Today's command centre</h2><div class="grid">
-<article><span>Readiness index</span><strong id="readiness">0%</strong><small>Preparation indicator, not a selection probability</small></article>
-<article><span>Syllabus completed</span><strong id="coverage">0%</strong><small id="topicCount">0 topics completed</small></article>
-<article><span>Study hours logged</span><strong id="hours">0.0</strong><small>All-time total</small></article>
-<article><span>Exams attempted</span><strong id="examCount">0</strong><small>Weekly + monthly tests</small></article>
-</div>
-<article><h3>Today's targets</h3><div id="todayTasks"></div><p><button id="quickStudy">Log 1 study hour</button> <button id="notifyBtn" class="secondary">Enable reminders</button></p></article>
-<article><h3>Recent exam results</h3><div id="recentResults">No exams attempted yet.</div></article>
+  <h2>Command Dashboard</h2>
+
+  <div class="stats">
+    <article>
+      <h3>Readiness</h3>
+      <strong id="readiness">0%</strong>
+    </article>
+    <article>
+      <h3>Syllabus Coverage</h3>
+      <strong id="coverage">0%</strong>
+    </article>
+    <article>
+      <h3>Topics Completed</h3>
+      <strong id="topicCount">0/23</strong>
+    </article>
+    <article>
+      <h3>Study Hours</h3>
+      <strong id="hours">0</strong>
+    </article>
+    <article>
+      <h3>Exams Attempted</h3>
+      <strong id="examCount">0</strong>
+    </article>
+  </div>
+
+  <article>
+    <h3>Today's Mission</h3>
+    <div id="todayTasks"></div>
+    <button id="quickStudy">Add 1 Hour Study</button>
+  </article>
+
+  <article>
+    <h3>AI Daily Study Planner</h3>
+    <p>Generate a daily study plan using your syllabus progress and study history.</p>
+    <button id="generatePlan">Generate Today's Plan</button>
+    <div id="dailyPlanOutput" class="answer"></div>
+  </article>
+
+  <article>
+    <h3>Recent Exam Results</h3>
+    <div id="recentResults">No exams attempted yet.</div>
+  </article>
+
+  <button id="notifyBtn">Enable Notifications</button>
 </section>
-<section id="study" class="tab"><h2>Daily study log</h2><article><label>Date <input type="date" id="studyDate"></label><label>Subject <select id="subject"><option>History</option><option>Geography</option><option>Indian Polity</option><option>Economy</option><option>Assam Studies</option><option>Environment</option><option>Science & Technology</option><option>English</option><option>CSAT</option><option>Current Affairs</option></select></label><label>Hours <input type="number" id="studyHours" min="0" max="12" step=".25" value="1"></label><label>What did you study? <input id="studyNote" placeholder="e.g. Ahom kingdom: administration"></label><button id="saveStudy">Save study session</button></article><article><h3>Study history</h3><div id="studyHistory"></div></article></section>
-<section id="syllabus" class="tab"><h2>Syllabus tracker</h2><p>Starter topic checklist. Compare with the latest official APSC notification when released.</p><div id="syllabusList"></div></section>
-<section id="exams" class="tab"><h2>Examination centre</h2><div class="grid"><article><h3>Daily practice</h3><p>10-question practice test</p><button data-exam="daily">Start daily quiz</button></article><article><h3>Sunday examination</h3><p>25 questions · weekly review</p><button data-exam="weekly">Start Sunday exam</button></article><article><h3>Month-end APSC exam</h3><p>50 questions · monthly benchmark</p><button data-exam="monthly">Start monthly exam</button></article></div><article id="examArea"><p>Select an examination to begin.</p></article></section>
-<section id="mentor" class="tab"><h2>AI mentor: teacher + strict examiner</h2><p>Ask for concept explanations, doubt-solving, answer evaluation, or a study plan. Requires your own AI endpoint.</p><article><label>Your question<textarea id="mentorQuestion" rows="4" placeholder="Explain the causes of the 1857 revolt in simple Hindi and English..."></textarea></label><button id="askMentor">Ask mentor</button><div id="mentorAnswer" class="answer"></div></article></section>
-<section id="news" class="tab"><h2>Current affairs</h2><p>News feed refreshes when the configured RSS workflow runs. Verify important facts from original sources.</p><div id="newsList">No news loaded yet. Add headlines to news.json or enable the scheduled workflow.</div></section>
-<section id="settings" class="tab"><h2>Settings & backups</h2><article><label>Daily study target (hours) <input id="targetHours" type="number" min="1" max="16" value="6"></label><label>Reminder time <input id="alarmTime" type="time" value="06:00"></label><label>AI mentor endpoint <input id="aiEndpoint" placeholder="https://your-worker.example.workers.dev"></label><label>Cloud sync endpoint (optional) <input id="cloudEndpoint" placeholder="Supabase project REST endpoint"></label><button id="saveSettings">Save settings</button><p class="muted">Do not put secret API keys in this website. Keep keys on a backend as described in README.md.</p></article><article><h3>Backup</h3><button id="exportData">Export my progress</button><label class="filelabel">Import backup <input type="file" id="importData" accept="application/json"></label><button id="clearData" class="danger">Delete local progress</button></article><article><h3>External setup checklist</h3><ul><li>AI: deploy Cloudflare Worker and configure Gemini key as secret.</li><li>Cloud progress: create Supabase project and configure secure Row Level Security.</li><li>WhatsApp: Meta WhatsApp Cloud API + approved template + scheduled backend workflow.</li><li>Background alarms: browser notification permission; reliable closed-browser alerts need push service/app.</li></ul></article>// APSC 2030 LIVE AI MENTOR
-document.getElementById('askMentor').onclick = async function () {
-  const btn = this;
-  const box = document.getElementById('mentorReply');
-  const difficulty = document.getElementById('difficulty').value;
-  const doubt = document.getElementById('mentorDoubt').value.trim();
 
-  const prompt = `
-You are my APSC 2030 personal mentor.
-Act as both a patient teacher and a strict examiner.
+<section id="study" class="tab">
+  <h2>Study Log</h2>
 
-My difficulty: ${difficulty}
-My question: ${doubt || 'Please guide me in this subject.'}
-My syllabus completion: ${Math.round(data.doneTopics.length / allTopics().length * 100)}%
-My mock tests attempted: ${data.mocks.length}
+  <article>
+    <label for="studyDate">Date</label>
+    <input type="date" id="studyDate">
 
-Explain in simple Hindi + English.
-Give me:
-1. Clear explanation.
-2. Practical study plan.
-3. Examples related to Assam.
-4. Five practice questions.
-5. Strict examiner feedback.
-`;
+    <label for="subject">Subject</label>
+    <select id="subject">
+      <option>Indian History</option>
+      <option>Indian Polity</option>
+      <option>Indian Geography</option>
+      <option>Indian Economy</option>
+      <option>Assam Studies</option>
+      <option>Environment</option>
+      <option>General Science</option>
+      <option>English</option>
+      <option>CSAT</option>
+      <option>Current Affairs</option>
+      <option>Answer Writing</option>
+      <option>Other</option>
+    </select>
 
-  box.classList.remove('hidden');
-  box.textContent = 'AI Mentor is thinking... Please wait.';
-  btn.disabled = true;
+    <label for="studyHours">Study Hours</label>
+    <input type="number" id="studyHours" min="0.1" max="16" step="0.1" placeholder="Example: 2">
 
-  try {
-    const response = await fetch(
-      'https://shy-glade-885fapsc-2030-ai.himansudutta922.workers.dev/',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ prompt })
-      }
-    );
+    <label for="studyNote">What did you study?</label>
+    <textarea id="studyNote" placeholder="Write your study progress..."></textarea>
 
-    const result = await response.json();
+    <button id="saveStudy">Save Study Session</button>
+  </article>
 
-    if (!response.ok) {
-      throw new Error(result.error || 'AI request failed');
-    }
+  <article>
+    <h3>Study History</h3>
+    <div id="studyHistory"></div>
+  </article>
+</section>
 
-    box.textContent = result.answer || 'No answer received.';
+<section id="syllabus" class="tab">
+  <h2>APSC Syllabus Tracker</h2>
+  <p>Mark a topic completed after studying and revising it.</p>
+  <div id="syllabusList"></div>
+</section>
 
-  } catch (error) {
-    box.textContent = 'AI Mentor Error: ' + error.message;
-  } finally {
-    btn.disabled = false;
-  }
-};</script> </section>
-</main><footer>Independent study tool · Not an official APSC website · Check official notifications for syllabus and exam rules.</footer>
-<script src="config.js"></script><script src="app.js"></script>
-</body></html>
+<section id="exams" class="tab">
+  <h2>Examination Centre</h2>
+  <p>Test your knowledge regularly.</p>
+
+  <article>
+    <h3>Daily Test</h3>
+    <p>10 questions</p>
+    <button data-exam="daily">Start Daily Test</button>
+  </article>
+
+  <article>
+    <h3>Sunday Weekly Test</h3>
+    <p>Up to 25 questions</p>
+    <button data-exam="weekly">Start Weekly Test</button>
+  </article>
+
+  <article>
+    <h3>Monthly Examination</h3>
+    <p>Up to 50 questions</p>
+    <button data-exam="monthly">Start Monthly Exam</button>
+  </article>
+
+  <div id="examArea"></div>
+</section>
+
+<section id="mentor" class="tab">
+  <h2>AI Mentor</h2>
+  <p>Your personal teacher and strict examiner.</p>
+
+  <article>
+    <h3>Ask Your AI Mentor</h3>
+    <textarea id="mentorQuestion" rows="5" placeholder="Ask any APSC-related question..."></textarea>
+    <button id="askMentor">Ask AI Mentor</button>
+    <div id="mentorAnswer" class="answer"></div>
+  </article>
+
+  <article>
+    <h3>How to use your mentor</h3>
+    <p>Ask for explanations, study strategies, answer evaluation and practice questions.</p>
+  </article>
+</section>
+
+<section id="current" class="tab">
+  <h2>Current Affairs</h2>
+  <p>Latest available headlines and source links.</p>
+  <div id="newsList">Loading current affairs...</div>
+</section>
+
+<section id="settings" class="tab">
+  <h2>Settings</h2>
+
+  <article>
+    <h3>Study Target</h3>
+    <label for="targetHours">Daily target hours</label>
+    <input type="number" id="targetHours" min="1" max="16">
+
+    <label for="alarmTime">Daily reminder time</label>
+    <input type="time" id="alarmTime">
+
+    <h3>AI Mentor Connection</h3>
+    <label for="aiEndpoint">AI Mentor endpoint</label>
+    <input type="url" id="aiEndpoint" placeholder="Enter your Cloudflare Worker URL">
+
+    <label for="cloudEndpoint">Cloud Sync endpoint (optional)</label>
+    <input type="url" id="cloudEndpoint" placeholder="Optional">
+
+    <button id="saveSettings">Save Settings</button>
+  </article>
+
+  <article>
+    <h3>Backup and Restore</h3>
+    <button id="exportData">Export Progress</button>
+
+    <label for="importData">Import Backup</label>
+    <input type="file" id="importData" accept=".json,application/json">
+
+    <button id="clearData">Clear All Progress</button>
+  </article>
+</section>
+
+</main>
+
+<footer>
+  <p>APSC 2030 AI Command Centre | Built for disciplined preparation.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
